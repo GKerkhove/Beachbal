@@ -1,3 +1,18 @@
+
+(function waitForSandcastle() {
+    if (
+        !window.Molpy ||
+        !window.Molpy.PapalDecrees ||
+        !window.Molpy.Redacted
+    ) {
+        setTimeout(waitForSandcastle, 250);
+        return;
+    }
+
+    initializeBeachBall();
+})();
+
+function initializeBeachBall() {
 //Declare and Initialize Variables
 var BeachBall = {};
 BeachBall.enabled = true;
@@ -1569,3 +1584,4 @@ BeachBall.StartProgram = function() {
 }
 
 BeachBall.StartProgram();
+}
